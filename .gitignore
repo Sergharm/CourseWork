@@ -1,0 +1,15 @@
+/build*/
+/reports/*
+!/reports/.gitkeep
+*.log
+*.trace
+*.tmp
+*.swp
+.env
+.env.*
+*.pem
+*.key
+/.aws/
+/.vscode/*
+!/.vscode/tasks.json
+!/.vscode/settings.json

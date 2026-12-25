@@ -1,0 +1,50 @@
+{
+  "getpeername-error": {
+    "lines": ["7 getpeername(9, 0x7ffc, [16]) = -1 EBADF (Bad file descriptor)"],
+    "events": [
+      [7,"getpeername","","","","-1 EBADF (Bad file descriptor)",false]
+    ]
+  },
+  "getpeername-ipv6": {
+    "lines": ["7 getpeername(6<UDPv6:[[::1]:2020]>, {sa_family=AF_INET6, sin6_port=htons(2020), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, [28]) = 0"],
+    "events": [
+      [7,"getpeername","UDP","::1","2020","0",true]
+    ]
+  },
+  "getpeername-tcp": {
+    "lines": ["7 getpeername(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, {sa_family=AF_INET, sin_port=htons(9090), sin_addr=inet_addr(\"127.0.0.1\")}, [16]) = 0"],
+    "events": [
+      [7,"getpeername","TCP","127.0.0.1","9090","0",true]
+    ]
+  },
+  "getpeername-udp": {
+    "lines": ["7 getpeername(4<UDP:[422]>, {sa_family=AF_INET, sin_port=htons(9000), sin_addr=inet_addr(\"127.0.0.1\")}, [16]) = 0"],
+    "events": [
+      [7,"getpeername","UDP","127.0.0.1","9000","0",true]
+    ]
+  },
+  "getsockname-error": {
+    "lines": ["7 getsockname(9, 0x7ffc, [16]) = -1 EBADF (Bad file descriptor)"],
+    "events": [
+      [7,"getsockname","","","","-1 EBADF (Bad file descriptor)",false]
+    ]
+  },
+  "getsockname-ipv6": {
+    "lines": ["7 getsockname(6<UDPv6:[[::1]:2020]>, {sa_family=AF_INET6, sin6_port=htons(2020), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, [28]) = 0"],
+    "events": [
+      [7,"getsockname","UDP","::1","2020","0",true]
+    ]
+  },
+  "getsockname-tcp": {
+    "lines": ["7 getsockname(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, {sa_family=AF_INET, sin_port=htons(32100), sin_addr=inet_addr(\"127.0.0.1\")}, [16]) = 0"],
+    "events": [
+      [7,"getsockname","TCP","127.0.0.1","32100","0",true]
+    ]
+  },
+  "getsockname-udp": {
+    "lines": ["7 getsockname(4<UDP:[422]>, {sa_family=AF_INET, sin_port=htons(9000), sin_addr=inet_addr(\"127.0.0.1\")}, [16]) = 0"],
+    "events": [
+      [7,"getsockname","UDP","127.0.0.1","9000","0",true]
+    ]
+  }
+}

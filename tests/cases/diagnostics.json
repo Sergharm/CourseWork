@@ -1,0 +1,50 @@
+{
+  "diagnostic-bwrap": {
+    "lines": ["bwrap: No permissions to create a new namespace"],
+    "diagnostics": "bwrap: No permissions to create a new namespace\n"
+  },
+  "diagnostic-empty": {
+    "lines": [""]
+  },
+  "diagnostic-exit-error": {
+    "lines": ["7 +++ exited with 1 +++"]
+  },
+  "diagnostic-exit": {
+    "lines": ["7 +++ exited with 0 +++"]
+  },
+  "diagnostic-interleaved": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED} ---","7 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"getsockopt","TCP","","","0",true]
+    ],
+    "diagnostics": "7 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED} ---\n"
+  },
+  "pid-overflow": {
+    "lines": ["4294967296 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3", "12 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 4"],
+    "events": [
+      [12,"socket","UDP","","","4",true]
+    ],
+    "diagnostics": "4294967296 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3\n"
+  },
+  "diagnostic-resumed": {
+    "lines": ["7 <... accept resumed>) = 4"],
+    "diagnostics": "7 <... accept resumed>) = 4\n"
+  },
+  "diagnostic-signal": {
+    "lines": ["7 +++ killed by SIGTERM +++"],
+    "diagnostics": "7 +++ killed by SIGTERM +++\n"
+  },
+  "diagnostic-strace": {
+    "lines": ["strace: Process 7 attached"],
+    "diagnostics": "strace: Process 7 attached\n"
+  },
+  "diagnostic-truncated": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = "],
+    "diagnostics": "7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = \n"
+  },
+  "diagnostic-unfinished": {
+    "lines": ["7 accept(3, NULL, NULL <unfinished ...>"],
+    "diagnostics": "7 accept(3, NULL, NULL <unfinished ...>\n"
+  }
+}

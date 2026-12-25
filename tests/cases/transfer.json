@@ -1,0 +1,122 @@
+{
+  "recvfrom-datagram": {
+    "lines": ["7 recvfrom(4<UDP:[422]>, \"A\", 1, 0, {sa_family=AF_INET, sin_port=htons(9080), sin_addr=inet_addr(\"127.0.0.1\")}, [16]) = 1"],
+    "events": [
+      [7,"recvfrom","UDP","127.0.0.1","9080","1",true]
+    ]
+  },
+  "recvfrom-error": {
+    "lines": ["7 recvfrom(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"T\", 1, 0, NULL, NULL) = -1 ECONNRESET (Connection reset by peer)"],
+    "events": [
+      [7,"recvfrom","TCP","127.0.0.1","9090","-1 ECONNRESET (Connection reset by peer)",false]
+    ]
+  },
+  "recvfrom-ipv6": {
+    "lines": ["7 recvfrom(6<UDPv6:[[::1]:2020]>, \"A\", 1, 0, {sa_family=AF_INET6, sin6_port=htons(7890), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, [28]) = 1"],
+    "events": [
+      [7,"recvfrom","UDP","::1","7890","1",true]
+    ]
+  },
+  "recvfrom-local": {
+    "lines": ["7 recvfrom(4<UDP:[127.0.0.1:9000]>, \"A\", 1, 0, NULL, NULL) = 1"],
+    "events": [
+      [7,"recvfrom","UDP","127.0.0.1","9000","1",true]
+    ]
+  },
+  "recvfrom-partial": {
+    "lines": ["7 recvfrom(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"ab\", 4, 0, NULL, NULL) = 2"],
+    "events": [
+      [7,"recvfrom","TCP","127.0.0.1","9090","2",true]
+    ]
+  },
+  "recvfrom-plain": {
+    "lines": ["7 recvfrom(7, \"A\", 1, 0, NULL, NULL) = 1"],
+    "events": [
+      [7,"recvfrom","","","","1",true]
+    ]
+  },
+  "recvfrom-stream": {
+    "lines": ["7 recvfrom(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"A\", 1, 0, NULL, NULL) = 1"],
+    "events": [
+      [7,"recvfrom","TCP","127.0.0.1","9090","1",true]
+    ]
+  },
+  "recvfrom-stream6": {
+    "lines": ["7 recvfrom(5<TCPv6:[[::1]:1000->[::1]:8000]>, \"A\", 1, 0, NULL, NULL) = 1"],
+    "events": [
+      [7,"recvfrom","TCP","::1","8000","1",true]
+    ]
+  },
+  "recvfrom-would-block": {
+    "lines": ["7 recvfrom(4<UDP:[422]>, 0x7ffc, 32, MSG_DONTWAIT, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)"],
+    "events": [
+      [7,"recvfrom","UDP","","","-1 EAGAIN (Resource temporarily unavailable)",false]
+    ]
+  },
+  "recvfrom-zero": {
+    "lines": ["7 recvfrom(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"\", 0, 0, NULL, NULL) = 0"],
+    "events": [
+      [7,"recvfrom","TCP","127.0.0.1","9090","0",true]
+    ]
+  },
+  "sendto-datagram": {
+    "lines": ["7 sendto(4<UDP:[422]>, \"A\", 1, 0, {sa_family=AF_INET, sin_port=htons(9080), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 1"],
+    "events": [
+      [7,"sendto","UDP","127.0.0.1","9080","1",true]
+    ]
+  },
+  "sendto-error": {
+    "lines": ["7 sendto(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"T\", 1, 0, NULL, 0) = -1 EPIPE (Broken pipe)"],
+    "events": [
+      [7,"sendto","TCP","127.0.0.1","9090","-1 EPIPE (Broken pipe)",false]
+    ]
+  },
+  "sendto-ipv6": {
+    "lines": ["7 sendto(6<UDPv6:[[::1]:2020]>, \"A\", 1, 0, {sa_family=AF_INET6, sin6_port=htons(7890), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, 28) = 1"],
+    "events": [
+      [7,"sendto","UDP","::1","7890","1",true]
+    ]
+  },
+  "sendto-local": {
+    "lines": ["7 sendto(4<UDP:[127.0.0.1:9000]>, \"A\", 1, 0, NULL, 0) = 1"],
+    "events": [
+      [7,"sendto","UDP","127.0.0.1","9000","1",true]
+    ]
+  },
+  "sendto-partial": {
+    "lines": ["7 sendto(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"abcd\", 4, 0, NULL, 0) = 2"],
+    "events": [
+      [7,"sendto","TCP","127.0.0.1","9090","2",true]
+    ]
+  },
+  "sendto-plain": {
+    "lines": ["7 sendto(7, \"A\", 1, 0, NULL, 0) = 1"],
+    "events": [
+      [7,"sendto","","","","1",true]
+    ]
+  },
+  "sendto-stream": {
+    "lines": ["7 sendto(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"A\", 1, 0, NULL, 0) = 1"],
+    "events": [
+      [7,"sendto","TCP","127.0.0.1","9090","1",true]
+    ]
+  },
+  "sendto-stream6": {
+    "lines": ["7 sendto(5<TCPv6:[[::1]:1000->[::1]:8000]>, \"A\", 1, 0, NULL, 0) = 1"],
+    "events": [
+      [7,"sendto","TCP","::1","8000","1",true]
+    ]
+  },
+  "sendto-would-block": {
+    "lines": ["7 sendto(4<UDP:[422]>, 0x7ffc, 32, MSG_DONTWAIT, NULL, 0) = -1 EAGAIN (Resource temporarily unavailable)"],
+    "events": [
+      [7,"sendto","UDP","","","-1 EAGAIN (Resource temporarily unavailable)",false]
+    ]
+  },
+  "sendto-zero": {
+    "lines": ["7 sendto(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, \"\", 0, 0, NULL, 0) = 0"],
+    "events": [
+      [7,"sendto","TCP","127.0.0.1","9090","0",true]
+    ]
+  }
+}

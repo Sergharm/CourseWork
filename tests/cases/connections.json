@@ -1,0 +1,134 @@
+{
+  "accept-empty": {
+    "lines": ["7 accept(3<TCP:[411]>, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)"],
+    "events": [
+      [7,"accept","TCP","","","-1 EAGAIN (Resource temporarily unavailable)",false]
+    ]
+  },
+  "accept-null": {
+    "lines": ["7 accept(3<TCP:[411]>, NULL, NULL) = 10"],
+    "events": [
+      [7,"accept","TCP","","","10",true]
+    ]
+  },
+  "accept-peer": {
+    "lines": ["7 accept(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(43210), sin_addr=inet_addr(\"127.0.0.1\")}, [16]) = 8<TCP:[127.0.0.1:8000->127.0.0.1:43210]>"],
+    "events": [
+      [7,"accept","TCP","127.0.0.1","43210","8",true]
+    ]
+  },
+  "accept4-empty": {
+    "lines": ["7 accept4(3<TCP:[411]>, NULL, NULL, SOCK_CLOEXEC) = -1 EAGAIN (Resource temporarily unavailable)"],
+    "events": [
+      [7,"accept4","TCP","","","-1 EAGAIN (Resource temporarily unavailable)",false]
+    ]
+  },
+  "accept4-null": {
+    "lines": ["7 accept4(3<TCP:[411]>, NULL, NULL, SOCK_CLOEXEC) = 10"],
+    "events": [
+      [7,"accept4","TCP","","","10",true]
+    ]
+  },
+  "accept4-peer": {
+    "lines": ["7 accept4(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(43210), sin_addr=inet_addr(\"127.0.0.1\")}, [16], SOCK_CLOEXEC) = 8<TCP:[127.0.0.1:8000->127.0.0.1:43210]>"],
+    "events": [
+      [7,"accept4","TCP","127.0.0.1","43210","8",true]
+    ]
+  },
+  "connect-already": {
+    "lines": ["7 connect(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 EISCONN (Transport endpoint is already connected)"],
+    "events": [
+      [7,"connect","TCP","127.0.0.1","8080","-1 EISCONN (Transport endpoint is already connected)",false]
+    ]
+  },
+  "connect-bad-fd": {
+    "lines": ["7 connect(99, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 EBADF (Bad file descriptor)"],
+    "events": [
+      [7,"connect","","127.0.0.1","80","-1 EBADF (Bad file descriptor)",false]
+    ]
+  },
+  "connect-ipv6": {
+    "lines": ["7 connect(5<TCPv6:[[::1]:1000->[::1]:8000]>, {sa_family=AF_INET6, sin6_port=htons(8000), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, 28) = 0"],
+    "events": [
+      [7,"connect","TCP","::1","8000","0",true]
+    ]
+  },
+  "connect-loopback": {
+    "lines": ["7 connect(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(9090), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"],
+    "events": [
+      [7,"connect","TCP","127.0.0.1","9090","0",true]
+    ]
+  },
+  "connect-no-route": {
+    "lines": ["7 connect(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(443), sin_addr=inet_addr(\"198.51.100.40\")}, 16) = -1 ENETUNREACH (Network is unreachable)"],
+    "events": [
+      [7,"connect","TCP","198.51.100.40","443","-1 ENETUNREACH (Network is unreachable)",false]
+    ]
+  },
+  "connect-pending": {
+    "lines": ["7 connect(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(8123), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 EINPROGRESS (Operation now in progress)"],
+    "events": [
+      [7,"connect","TCP","127.0.0.1","8123","-1 EINPROGRESS (Operation now in progress)",false]
+    ]
+  },
+  "connect-refused": {
+    "lines": ["7 connect(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(9090), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 ECONNREFUSED (Connection refused)"],
+    "events": [
+      [7,"connect","TCP","127.0.0.1","9090","-1 ECONNREFUSED (Connection refused)",false]
+    ]
+  },
+  "connect-timeout": {
+    "lines": ["7 connect(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(80), sin_addr=inet_addr(\"192.0.2.10\")}, 16) = -1 ETIMEDOUT (Connection timed out)"],
+    "events": [
+      [7,"connect","TCP","192.0.2.10","80","-1 ETIMEDOUT (Connection timed out)",false]
+    ]
+  },
+  "connect-udp": {
+    "lines": ["7 connect(4<UDP:[422]>, {sa_family=AF_INET, sin_port=htons(9000), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"],
+    "events": [
+      [7,"connect","UDP","127.0.0.1","9000","0",true]
+    ]
+  },
+  "connect-udp6": {
+    "lines": ["7 connect(6<UDPv6:[[::1]:2020]>, {sa_family=AF_INET6, sin6_port=htons(4050), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, 28) = 0"],
+    "events": [
+      [7,"connect","UDP","::1","4050","0",true]
+    ]
+  },
+  "listen-backlog": {
+    "lines": ["7 listen(3<TCP:[411]>, 1) = 0"],
+    "events": [
+      [7,"listen","TCP","","","0",true]
+    ]
+  },
+  "listen-bound": {
+    "lines": ["7 listen(3<TCP:[127.0.0.1:9000]>, 32) = 0"],
+    "events": [
+      [7,"listen","TCP","127.0.0.1","9000","0",true]
+    ]
+  },
+  "listen-udp-error": {
+    "lines": ["7 listen(4<UDP:[422]>, 4) = -1 EOPNOTSUPP (Operation not supported)"],
+    "events": [
+      [7,"listen","UDP","","","-1 EOPNOTSUPP (Operation not supported)",false]
+    ]
+  },
+  "listen-zero": {
+    "lines": ["7 listen(3<TCP:[411]>, 0) = 0"],
+    "events": [
+      [7,"listen","TCP","","","0",true]
+    ]
+  },
+  "shutdown-both": {
+    "lines": ["7 shutdown(5<TCPv6:[[::1]:1000->[::1]:8000]>, SHUT_RDWR) = 0"],
+    "events": [
+      [7,"shutdown","TCP","::1","8000","0",true]
+    ]
+  },
+  "shutdown-read": {
+    "lines": ["7 shutdown(3<TCP:[127.0.0.1:32100->127.0.0.1:9090]>, SHUT_RD) = 0"],
+    "events": [
+      [7,"shutdown","TCP","127.0.0.1","9090","0",true]
+    ]
+  }
+}

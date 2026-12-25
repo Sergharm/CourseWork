@@ -1,0 +1,7 @@
+{
+  "files.exclude": {
+    "build/CMakeFiles": true,
+    "build/Testing": true,
+    "build/tests/CMakeFiles": true
+  }
+}

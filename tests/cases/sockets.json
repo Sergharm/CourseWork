@@ -1,0 +1,122 @@
+{
+  "bind-any": {
+    "lines": ["7 bind(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(8080), sin_addr=inet_addr(\"0.0.0.0\")}, 16) = 0"],
+    "events": [
+      [7,"bind","TCP","0.0.0.0","8080","0",true]
+    ]
+  },
+  "bind-any6": {
+    "lines": ["7 bind(6<UDPv6:[[::1]:2020]>, {sa_family=AF_INET6, sin6_port=htons(8800), inet_pton(AF_INET6, \"::\", &sin6_addr)}, 28) = 0"],
+    "events": [
+      [7,"bind","UDP","::","8800","0",true]
+    ]
+  },
+  "bind-busy": {
+    "lines": ["7 bind(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(9090), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 EADDRINUSE (Address already in use)"],
+    "events": [
+      [7,"bind","TCP","127.0.0.1","9090","-1 EADDRINUSE (Address already in use)",false]
+    ]
+  },
+  "bind-denied": {
+    "lines": ["7 bind(4<UDP:[422]>, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = -1 EACCES (Permission denied)"],
+    "events": [
+      [7,"bind","UDP","127.0.0.1","53","-1 EACCES (Permission denied)",false]
+    ]
+  },
+  "bind-ipv6-udp": {
+    "lines": ["7 bind(6<UDPv6:[[::1]:2020]>, {sa_family=AF_INET6, sin6_port=htons(2020), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, 28) = 0"],
+    "events": [
+      [7,"bind","UDP","::1","2020","0",true]
+    ]
+  },
+  "bind-ipv6": {
+    "lines": ["7 bind(5<TCPv6:[55]>, {sa_family=AF_INET6, sin6_port=htons(1800), inet_pton(AF_INET6, \"::1\", &sin6_addr)}, 28) = 0"],
+    "events": [
+      [7,"bind","TCP","::1","1800","0",true]
+    ]
+  },
+  "bind-max-port": {
+    "lines": ["7 bind(4<UDP:[422]>, {sa_family=AF_INET, sin_port=htons(65535), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"],
+    "events": [
+      [7,"bind","UDP","127.0.0.1","65535","0",true]
+    ]
+  },
+  "bind-no-annotation": {
+    "lines": ["7 bind(5, {sa_family=AF_INET, sin_port=htons(8310), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"],
+    "events": [
+      [7,"bind","","127.0.0.1","8310","0",true]
+    ]
+  },
+  "bind-tcp-zero": {
+    "lines": ["7 bind(3<TCP:[411]>, {sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"],
+    "events": [
+      [7,"bind","TCP","127.0.0.1","0","0",true]
+    ]
+  },
+  "bind-udp-zero": {
+    "lines": ["7 bind(4<UDP:[422]>, {sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"],
+    "events": [
+      [7,"bind","UDP","127.0.0.1","0","0",true]
+    ]
+  },
+  "socket-annotated": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, 0) = 5<TCP:[4255]>"],
+    "events": [
+      [7,"socket","TCP","","","5",true]
+    ]
+  },
+  "socket-auto": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, 0) = 8"],
+    "events": [
+      [7,"socket","","","","8",true]
+    ]
+  },
+  "socket-fd-zero": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 0"],
+    "events": [
+      [7,"socket","TCP","","","0",true]
+    ]
+  },
+  "socket-flags": {
+    "lines": ["7 socket(AF_INET6, SOCK_DGRAM|SOCK_NONBLOCK|SOCK_CLOEXEC, IPPROTO_UDP) = 12"],
+    "events": [
+      [7,"socket","UDP","","","12",true]
+    ]
+  },
+  "socket-limit": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = -1 EMFILE (Too many open files)"],
+    "events": [
+      [7,"socket","TCP","","","-1 EMFILE (Too many open files)",false]
+    ]
+  },
+  "socket-no-pid": {
+    "lines": ["socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 11"],
+    "events": [
+      [0,"socket","UDP","","","11",true]
+    ]
+  },
+  "socket-tcp": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3"],
+    "events": [
+      [7,"socket","TCP","","","3",true]
+    ]
+  },
+  "socket-udp": {
+    "lines": ["7 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 4"],
+    "events": [
+      [7,"socket","UDP","","","4",true]
+    ]
+  },
+  "socket-unix": {
+    "lines": ["7 socket(AF_UNIX, SOCK_STREAM, 0) = 6"],
+    "events": [
+      [7,"socket","","","","6",true]
+    ]
+  },
+  "socket-unsupported": {
+    "lines": ["7 socket(AF_INET6, SOCK_DGRAM, IPPROTO_UDP) = -1 EAFNOSUPPORT (Address family not supported by protocol)"],
+    "events": [
+      [7,"socket","UDP","","","-1 EAFNOSUPPORT (Address family not supported by protocol)",false]
+    ]
+  }
+}

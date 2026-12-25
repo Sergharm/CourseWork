@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Настроить сборку",
+      "type": "process",
+      "command": "cmake",
+      "args": ["-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=", "-DBUILD_TESTING=ON"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Собрать LinuxSandbox",
+      "type": "process",
+      "command": "cmake",
+      "args": ["--build", "build", "--parallel", "2"],
+      "dependsOn": "Настроить сборку",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Запустить LinuxSandbox",
+      "type": "process",
+      "command": "${workspaceFolder}/build/LinuxSandbox",
+      "dependsOn": "Собрать LinuxSandbox",
+      "presentation": { "focus": true, "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Проверить вход, статический анализ и сетевые события",
+      "type": "process",
+      "command": "ctest",
+      "args": ["--output-on-failure", "-R", "menu_and_reports|login_window|trace_parser|static_analysis|activity_parser|local_history|user_profiles"],
+      "options": { "cwd": "${workspaceFolder}/build" },
+      "dependsOn": "Собрать LinuxSandbox",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Собрать комплект в Docker",
+      "type": "process",
+      "command": "docker",
+      "args": ["build", "--target", "bundle", "--output", "type=local,dest=./build-docker", "."],
+      "problemMatcher": []
+    }
+  ]
+}

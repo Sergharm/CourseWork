@@ -1,0 +1,2 @@
+#pragma once
+inline constexpr char localRules[] = R"LS_YARA(@RULE_SOURCE@)LS_YARA";

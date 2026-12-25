@@ -1,0 +1,79 @@
+{
+  "state-accept": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 accept(3, NULL, NULL) = 8","7 getsockopt(8, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"accept","TCP","","","8",true],
+      [7,"getsockopt","TCP","","","0",true]
+    ]
+  },
+  "state-accept4": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 accept4(3, NULL, NULL, SOCK_CLOEXEC) = 10","7 getsockopt(10, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"accept4","TCP","","","10",true],
+      [7,"getsockopt","TCP","","","0",true]
+    ]
+  },
+  "state-failed": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = -1 EMFILE (Too many open files)","7 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","-1 EMFILE (Too many open files)",false],
+      [7,"getsockopt","","","","0",true]
+    ]
+  },
+  "state-other-fd": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 getsockopt(4, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"getsockopt","","","","0",true]
+    ]
+  },
+  "state-other-pid": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","8 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [8,"getsockopt","","","","0",true]
+    ]
+  },
+  "state-reuse": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3","7 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"socket","UDP","","","3",true],
+      [7,"getsockopt","UDP","","","0",true]
+    ]
+  },
+  "state-tcp": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"getsockopt","TCP","","","0",true]
+    ]
+  },
+  "state-two-fds": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","7 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 4","7 getsockopt(4, SOL_SOCKET, SO_ERROR, [0], [4]) = 0","7 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [7,"socket","UDP","","","4",true],
+      [7,"getsockopt","UDP","","","0",true],
+      [7,"getsockopt","TCP","","","0",true]
+    ]
+  },
+  "state-two-processes": {
+    "lines": ["7 socket(AF_INET, SOCK_STREAM, IPPROTO_TCP) = 3","8 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3","7 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0","8 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [7,"socket","TCP","","","3",true],
+      [8,"socket","UDP","","","3",true],
+      [7,"getsockopt","TCP","","","0",true],
+      [8,"getsockopt","UDP","","","0",true]
+    ]
+  },
+  "state-udp": {
+    "lines": ["8 socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3","8 getsockopt(3, SOL_SOCKET, SO_ERROR, [0], [4]) = 0"],
+    "events": [
+      [8,"socket","UDP","","","3",true],
+      [8,"getsockopt","UDP","","","0",true]
+    ]
+  }
+}
