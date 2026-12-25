@@ -12,7 +12,7 @@ int main() {
         "5 10:11:12.000007 openat(AT_FDCWD, \"/usr/lib/libc.so\", O_RDONLY) = 3\n"
         "5 10:11:12.000008 unlink(\"/tmp/demo\") = -1 ENOENT (No such file)\n", "sample");
     if (trace.processes.size()!=2 || trace.processes[1].parent!=5 ||
-        trace.processes[1].status!="Код 0" || trace.files.size()!=2 ||
+        trace.processes[1].status!="Код 0" || trace.files.size()!=2 ||git push -u -f origin main
         trace.files[0].path!="/tmp/demo" || trace.files[0].result!="6 байт" ||
         trace.files[1].success || trace.files[1].result!="ENOENT" ||
         trace.networkLines!="6 connect(3, {}, 1) = -1 ECONNREFUSED\n") return 1;
